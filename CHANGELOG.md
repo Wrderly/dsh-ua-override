@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- `@deepseek-ai/schemastery` 从 `dependencies` 移到 `peerDependencies`（`>=3.18.2 <4`），本地测试放 `devDependencies`：宿主安装只保留一份 schemastery，`volatile` 句柄的类型与身份判定因此一致
+- README 按可验证的事实重写，安装、配置、命令、行为各节与实际实现对齐
+
 ## 0.1.0 — 2026-11-29
 
 首个版本。仓库与包名遵循 DSH 插件惯例 `dsh-<名字>`：包是 `dsh-ua-override`，实例 id（`cordis.patch.yml` 的 `id:`、设置命名空间）保持 `ua-override`。
