@@ -2,6 +2,7 @@
 
 > 在 fetch 边界改写 DSH 所有出站 HTTP(S) 请求的 `User-Agent`，并按策略处理 `x-deepseek-harness-*` 归属头。
 
+[![test](https://github.com/Wrderly/dsh-ua-override/actions/workflows/test.yml/badge.svg)](https://github.com/Wrderly/dsh-ua-override/actions/workflows/test.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![node](https://img.shields.io/badge/node-%E2%89%A520-339933.svg)](./package.json)
 [![English](https://img.shields.io/badge/README-English-2f81f7.svg)](./README.en.md)
