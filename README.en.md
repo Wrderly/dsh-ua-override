@@ -27,13 +27,14 @@ The plugin wraps `globalThis.fetch` instead of replacing provider adapters or mu
 
 ## Install
 
-```bash
-dsh plugin add github:Wrderly/dsh-ua-override
-# or, once published:
-dsh plugin install dsh-ua-override
+One verified path only: link the checkout into a local DSH profile. npm publishing and a plugin-market listing are not done yet; this section will grow once they are.
+
+```powershell
+# Windows
+pwsh ./scripts/install.ps1
 ```
 
-For a local checkout (`scripts/install.ps1` on Windows) the script copies the repo to `~/.dsh/plugins/dsh-ua-override`, links it into the profile's `node_modules`, registers the bundle, and appends a config row to `cordis.patch.yml`.
+The script copies the repo to `~/.dsh/plugins/dsh-ua-override`, links it into the profile's `node_modules`, registers the bundle, and appends a config row to `cordis.patch.yml`.
 
 The package is `dsh-ua-override`; the plugin instance id is `ua-override` (the `id:` in `cordis.patch.yml`, also the settings namespace). They differ on purpose so a rename never loses your profile config.
 
@@ -60,6 +61,8 @@ Either edit the plugin's settings page (**Settings → Plugins → dsh-ua-overri
 ```
 /ua status   /ua scan   /ua on   /ua off
 ```
+
+`/ua scan` prints the full record of the last rewritten request; `/ua on` and `/ua off` toggle the wrapper for this process without touching the patch file.
 
 ## Behaviour
 

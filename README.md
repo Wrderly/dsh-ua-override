@@ -29,17 +29,9 @@ x-deepseek-harness-session-id: ...
 
 ## 安装
 
-```bash
-# 从 GitHub 安装（DSH 会读取 package.json 里的 dsh.install 提示）
-dsh plugin add github:Wrderly/dsh-ua-override
+目前只有一种经过验证的方式：用脚本把仓库 link 进本地 profile。npm 发布和插件市场上架都还没做，等真正可用之后再补文档。
 
-# 或从 npm 安装（发布后可用）
-dsh plugin install dsh-ua-override
-```
-
-也可以让「设置 → 插件」里的插件市场按 `dsh-plugin` 主题搜索到它。
-
-### 手动 link 安装（开发与本地调试）
+### 手动 link 安装
 
 ```powershell
 # Windows
@@ -63,6 +55,7 @@ pwsh ./scripts/install.ps1
   config:
     enabled: true
     userAgent: 'claude-code/2.0.0'
+    rewriteUserAgent: true
     matchUserAgent: 'deepseek[\s_-]*harness'
     rewriteAll: false
     headerPolicy: strip
@@ -95,7 +88,7 @@ pwsh ./scripts/install.ps1
 
 ```
 /ua status    # 当前配置、命中次数、最近一次改写
-/ua scan      # 列出最近的请求及其 UA
+/ua scan      # 最近一次被改写请求的完整 JSON
 /ua on        # 临时开启（不改 patch 文件）
 /ua off       # 临时关闭
 ```
