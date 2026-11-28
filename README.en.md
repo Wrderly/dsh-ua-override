@@ -2,7 +2,6 @@
 
 > A DSH plugin that rewrites the outbound `User-Agent` of every harness request (and handles the `x-deepseek-harness-*` attribution headers) at the `fetch` boundary.
 
-[![test](https://github.com/Wrderly/dsh-ua-override/actions/workflows/test.yml/badge.svg)](https://github.com/Wrderly/dsh-ua-override/actions/workflows/test.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![node](https://img.shields.io/badge/node-%E2%89%A520-339933.svg)](./package.json)
 [![中文](https://img.shields.io/badge/README-%E4%B8%AD%E6%96%87-2f81f7.svg)](./README.md)
