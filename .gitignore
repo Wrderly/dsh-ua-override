@@ -1,0 +1,16 @@
+# dependencies
+node_modules/
+
+# generated test artifacts
+test-report.txt
+smoke-report.json
+*.log
+
+# backups produced by the install script
+*.bak
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

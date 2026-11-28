@@ -1,0 +1,15 @@
+# Changelog
+
+## 0.1.0 — 2026-11-29
+
+首个版本。仓库与包名遵循 DSH 插件惯例 `dsh-<名字>`：包是 `dsh-ua-override`，实例 id（`cordis.patch.yml` 的 `id:`、设置命名空间）保持 `ua-override`。
+
+- 在 `globalThis.fetch` 边界改写出站请求的 `User-Agent`
+- 归属头策略：`strip` / `keep` / `rename`（`renameTo` 映射，`stripUnmapped` 控制未映射项）
+- 只改写 UA 命中 `matchUserAgent` 的请求，`rewriteAll` 可关闭匹配
+- `extraHeaders` 附加固定头；`dumpPath` 追加每次改写的 JSON 记录
+- 每个请求实时读配置，改配置即时生效；`enabled: false` 时不安装副作用
+- 幂等安装（`Symbol.for` 状态）、只还原自己的包装层、出错失败开放
+- `/ua status|scan|on|off` 命令
+- 自带 client 半：设置页卡片（设置 → 插件 → ua-override），字段全部 `volatile`
+- 29 条测试（纯函数策略 / 真实 fetch 包装 / 设置页卡片渲染）+ 端到端 smoke

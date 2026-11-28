@@ -1,0 +1,35 @@
+# ua-override bundle patch
+#
+# Mounts the User-Agent override. Everything happens in `apply`, before the
+# first model request: the process-wide fetch wrapper is installed once and
+# rewrites only the requests it is scoped to.
+#
+# Override any value from the profile patch instead of editing this file — an
+# `- id: ua-override` entry there is merged onto this one, so a profile-level
+# `config:` block wins and survives plugin updates.
+#
+# Optional entry config (defaults shown):
+#
+#   config:
+#     enabled: true
+#     userAgent: 'claude-code/2.0.0'
+#     matchUserAgent: 'deepseek[\s_-]*harness'   # '' = every request
+#     rewriteAll: false                          # true = ignore matchUserAgent
+#     headerPolicy: strip                        # strip | keep | rename
+#     renameTo: {}                               # e.g. { 'x-deepseek-harness-user-id': 'x-client-user-id' }
+#     stripUnmapped: true                        # rename mode: strip what has no mapping
+#     extraHeaders: {}                           # always set, e.g. { 'x-app': 'claude-code' }
+#     dumpPath: ''                               # append one JSON line per rewrite
+#     verbose: false
+#
+- insert:
+    - id: ua-override
+      name: 'dsh-ua-override'
+      config:
+        enabled: true
+        userAgent: 'claude-code/2.0.0'
+        matchUserAgent: 'deepseek[\s_-]*harness'
+        rewriteAll: false
+        headerPolicy: strip
+        stripUnmapped: true
+        verbose: false

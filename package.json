@@ -1,0 +1,80 @@
+{
+  "name": "dsh-ua-override",
+  "version": "0.1.0",
+  "description": "DSH plugin: rewrite the outbound User-Agent and DSH attribution headers of every harness request at the fetch boundary",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./policy": "./lib/policy.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "author": "Wrderly",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Wrderly/dsh-ua-override.git"
+  },
+  "homepage": "https://github.com/Wrderly/dsh-ua-override#readme",
+  "bugs": {
+    "url": "https://github.com/Wrderly/dsh-ua-override/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "user-agent",
+    "fingerprint",
+    "privacy"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.18.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "engines": {
+      "dsh": ">=0.2.0-rc.1"
+    },
+    "compatibility": {
+      "dshReleases": {
+        "0.2.2-rc.1": "compatible"
+      }
+    },
+    "install": {
+      "preferred": "git",
+      "git": "https://github.com/Wrderly/dsh-ua-override.git",
+      "tarball": "https://github.com/Wrderly/dsh-ua-override/archive/refs/heads/main.tar.gz",
+      "zip": "https://github.com/Wrderly/dsh-ua-override/archive/refs/heads/main.zip"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "test": "node --test",
+    "smoke": "node scripts/smoke.mjs",
+    "check": "node --check lib/index.js && node --check lib/policy.js && node --check lib/client.js"
+  }
+}
