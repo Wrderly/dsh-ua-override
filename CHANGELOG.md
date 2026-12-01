@@ -1,11 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 — 未发布
 
 - `@deepseek-ai/schemastery` 从 `dependencies` 移到 `peerDependencies`（`>=3.18.2 <4`），本地测试放 `devDependencies`：宿主安装只保留一份 schemastery，`volatile` 句柄的类型与身份判定因此一致
 - README 按可验证的事实重写，安装、配置、命令、行为各节与实际实现对齐
 - README（中英）增加 npm 安装路径：`pnpm add dsh-ua-override` + profile 的 `dsh.profile.bundles` 条目，并说明源码安装为何需要 peer junction
 - 新增 `.github/workflows/publish.yml`：tag 推送时用 OIDC trusted publishing 发布，不依赖长期 token
+- 「归属头策略」不再用原生 `<select>`，改为三个页内按钮（`aria-pressed` 标记当前值）：原生下拉的弹层由系统绘制，深色主题下选项文字与弹层底色都不可控
+- 策略的提示文案写明三个取值对应的行为，按钮只保留短标签
+- 30 条测试（新增设置页策略按钮渲染）
 
 ## 0.1.0 — 2026-11-29
 

@@ -1,6 +1,6 @@
 {
   "name": "dsh-ua-override",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "DSH plugin: rewrite the outbound User-Agent and DSH attribution headers of every harness request at the fetch boundary",
   "type": "module",
   "main": "./lib/index.js",

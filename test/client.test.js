@@ -256,11 +256,41 @@ test('the page view renders every field through the shared form frame', async ()
   assert.ok(text.includes('renameTo') || text.includes('&#x27;'))
 })
 
-test('typing into a field stages an edit on the shared model', async () => {
-  const { registrations } = await load()
+test('typing into a field stages an edit on the shared model', async () => {  const { registrations } = await load()
   const injected = registrations[0].options.inject()
   injected.edit('userAgent', 'other/1.0')
   const snapshot = injected.hooks.uaCard.getSnapshot()
   assert.equal(snapshot.userAgent.text, 'other/1.0')
   assert.equal(snapshot.userAgent.overridden, true)
+})
+
+test('the header policy is chosen with in-page buttons, not a native select', async () => {
+  const { registrations } = await load({ scope: fakeScope({ headerPolicy: 'keep' }) })
+  const card = registrations[0].component
+  const injected = registrations[0].options.inject()
+  const tree = render(card({ view: 'page', ...cardProps(injected) }))
+
+  const nodes = []
+  const walk = (node) => {
+    if (node === null || node === undefined) return
+    if (Array.isArray(node)) {
+      for (const item of node) walk(item)
+      return
+    }
+    if (typeof node !== 'object') return
+    nodes.push(node)
+    for (const child of node.children ?? []) walk(child)
+  }
+  walk(tree)
+
+  // A native select's popup is painted by the platform, so it is not used.
+  assert.equal(nodes.some((node) => node.type === 'select'), false)
+  const buttons = nodes.filter((node) => node.type === 'button')
+  assert.deepEqual(buttons.map((node) => node.children.join('')), ['删除', '保留', '改名'])
+  assert.deepEqual(buttons.map((node) => node.props['aria-pressed']), [false, true, false])
+  assert.ok(buttons.every((node) => node.props.type === 'button'))
+
+  buttons[2].props.onClick()
+  assert.equal(injected.hooks.uaCard.getSnapshot().headerPolicy.text, 'rename')
+  assert.equal(injected.hooks.uaCard.getSnapshot().headerPolicy.overridden, true)
 })

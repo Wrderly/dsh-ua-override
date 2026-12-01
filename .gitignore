@@ -1,6 +1,9 @@
 # dependencies
 node_modules/
 
+# local npm cache used when the host cache is out of reach
+.npm-cache/
+
 # generated test artifacts
 test-report.txt
 smoke-report.json
