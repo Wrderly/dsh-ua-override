@@ -14,14 +14,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      # No `registry-url` here: setup-node would write an .npmrc with a
+      # placeholder token, and npm prefers that token over the OIDC exchange,
+      # which turns trusted publishing into a 404 on PUT.
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-          registry-url: 'https://registry.npmjs.org'
           package-manager-cache: false
+
+      - name: Toolchain
+        run: |
+          node --version
+          npm --version
+          npm config get registry
+
       - name: Install
         run: npm ci --no-audit --no-fund
+
       - name: Unit tests
         run: node --test
+
       - name: Publish
         run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ''
+          NPM_TOKEN: ''
