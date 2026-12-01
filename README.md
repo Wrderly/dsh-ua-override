@@ -3,6 +3,7 @@
 > 在 `fetch` 边界改写 DSH 出站 HTTP(S) 请求的 `User-Agent`，并按策略处理 `x-deepseek-harness-*` 归属头。
 
 [![test](https://github.com/Wrderly/dsh-ua-override/actions/workflows/test.yml/badge.svg)](https://github.com/Wrderly/dsh-ua-override/actions/workflows/test.yml)
+[![npm](https://img.shields.io/npm/v/dsh-ua-override.svg)](https://www.npmjs.com/package/dsh-ua-override)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![node](https://img.shields.io/badge/node-%E2%89%A520-339933.svg)](./package.json)
 [![English](https://img.shields.io/badge/README-English-2f81f7.svg)](./README.en.md)
@@ -29,6 +30,25 @@ x-deepseek-harness-session-id: ...
 
 ## 安装
 
+### 从 npm
+
+```powershell
+cd ~/.dsh/profiles/<profile>
+pnpm add dsh-ua-override
+```
+
+再把包名加进该 profile `package.json` 的 `dsh.profile.bundles`：
+
+```json
+"bundles": ["@deepseek-ai/dsh-base", "@deepseek-ai/dsh-web-app", "dsh-ua-override"]
+```
+
+`cordis.patch.yml` 的配置段见下一节。新增 bundle 条目后重启 DSH。
+
+这种方式下包装在 profile 的 `node_modules` 里，与 `@deepseek-ai/schemastery` 同层，`lib/index.js` 的裸包名可以向上解析，不需要额外的 peer junction。
+
+### 从源码
+
 ```powershell
 # Windows
 pwsh ./scripts/install.ps1
@@ -43,6 +63,8 @@ pwsh ./scripts/install.ps1
 5. 在插件目录建 `@deepseek-ai/schemastery` 的 peer junction，指向 profile 里那份
 
 第 3、4 步改动的文件先备份到同目录的 `.bak-*`。脚本可重复执行。可选参数 `-Profile <路径>`、`-PluginsRoot <路径>`。
+
+第 5 步是源码安装必需的：插件目录在 profile 的 `node_modules` 之外，裸包名 `@deepseek-ai/schemastery` 无法向上解析到宿主那一份。
 
 包名是 `dsh-ua-override`，DSH 里的实例 id 是 `ua-override`（`cordis.patch.yml` 的 `id:`，也是设置命名空间）。两者不同：实例 id 写在你的 profile 里，改包名不影响已保存的配置。
 

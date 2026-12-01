@@ -3,6 +3,7 @@
 > Rewrites the outbound `User-Agent` of DSH requests at the `fetch` boundary, and applies a policy to the `x-deepseek-harness-*` attribution headers.
 
 [![test](https://github.com/Wrderly/dsh-ua-override/actions/workflows/test.yml/badge.svg)](https://github.com/Wrderly/dsh-ua-override/actions/workflows/test.yml)
+[![npm](https://img.shields.io/npm/v/dsh-ua-override.svg)](https://www.npmjs.com/package/dsh-ua-override)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![node](https://img.shields.io/badge/node-%E2%89%A520-339933.svg)](./package.json)
 [![中文](https://img.shields.io/badge/README-%E4%B8%AD%E6%96%87-2f81f7.svg)](./README.md)
@@ -29,6 +30,25 @@ The scope is the whole process, not one session.
 
 ## Install
 
+### From npm
+
+```powershell
+cd ~/.dsh/profiles/<profile>
+pnpm add dsh-ua-override
+```
+
+Then add the package name to `dsh.profile.bundles` in that profile's `package.json`:
+
+```json
+"bundles": ["@deepseek-ai/dsh-base", "@deepseek-ai/dsh-web-app", "dsh-ua-override"]
+```
+
+The `cordis.patch.yml` configuration row is in the next section. Restart DSH after adding a bundle entry.
+
+Installed this way the package sits in the profile's `node_modules` next to `@deepseek-ai/schemastery`, so the bare import in `lib/index.js` resolves upward and no peer junction is needed.
+
+### From source
+
 ```powershell
 # Windows
 pwsh ./scripts/install.ps1
@@ -43,6 +63,8 @@ The script:
 5. creates a peer junction for `@deepseek-ai/schemastery` inside the plugin directory, pointing at the profile's copy
 
 Files changed in steps 3 and 4 are backed up next to themselves as `.bak-*`. The script is re-runnable. Optional parameters: `-Profile <path>`, `-PluginsRoot <path>`.
+
+Step 5 is required for the source install: the plugin directory lives outside the profile's `node_modules`, so the bare `@deepseek-ai/schemastery` import cannot resolve upward to the host's copy.
 
 The package is `dsh-ua-override`; the plugin instance id is `ua-override` (the `id:` in `cordis.patch.yml`, also the settings namespace). The instance id lives in your profile, so a package rename keeps your saved configuration.
 

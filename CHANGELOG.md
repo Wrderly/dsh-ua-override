@@ -4,6 +4,8 @@
 
 - `@deepseek-ai/schemastery` 从 `dependencies` 移到 `peerDependencies`（`>=3.18.2 <4`），本地测试放 `devDependencies`：宿主安装只保留一份 schemastery，`volatile` 句柄的类型与身份判定因此一致
 - README 按可验证的事实重写，安装、配置、命令、行为各节与实际实现对齐
+- README（中英）增加 npm 安装路径：`pnpm add dsh-ua-override` + profile 的 `dsh.profile.bundles` 条目，并说明源码安装为何需要 peer junction
+- 新增 `.github/workflows/publish.yml`：tag 推送时用 OIDC trusted publishing 发布，不依赖长期 token
 
 ## 0.1.0 — 2026-11-29
 
