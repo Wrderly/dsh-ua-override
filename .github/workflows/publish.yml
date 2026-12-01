@@ -36,7 +36,13 @@ jobs:
         run: node --test
 
       - name: Publish
-        run: npm publish
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if npm view "dsh-ua-override@$version" version > /dev/null 2>&1; then
+            echo "dsh-ua-override@$version is already on the registry, nothing to publish"
+            exit 0
+          fi
+          npm publish
         env:
           NODE_AUTH_TOKEN: ''
           NPM_TOKEN: ''
